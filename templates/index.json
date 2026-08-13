@@ -1,5 +1,47 @@
 {
   "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "price_label": "Single bottle",
+            "saving_badge": "33% off"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "price_label": "Any 2 products",
+            "saving_badge": "Save ₹249"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "price_label": "Any 3 products",
+            "saving_badge": "Save ₹398"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "heading": "Clean\nThat\nLasts",
+        "subheading": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it.",
+        "cta_primary_label": "Shop now",
+        "cta_primary_url": "#shop",
+        "cta_secondary_label": "How it works",
+        "cta_secondary_url": "#how",
+        "badge_1_label": "Plant\npowered",
+        "badge_2_label": "Safe for\nkids & pets",
+        "badge_3_label": "Zero harsh\nchemicals"
+      }
+    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
@@ -69,6 +111,7 @@
     }
   },
   "order": [
+    "hero",
     "image_banner",
     "featured_collection"
   ]

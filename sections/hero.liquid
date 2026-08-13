@@ -1,0 +1,404 @@
+{{ 'section-hero.css' | asset_url | stylesheet_tag }}
+
+{%- assign sid = section.id -%}
+
+<div class="scenes" id="scenes-{{ sid }}" data-d="1">
+  <div class="scene s1 on"></div>
+  <div class="scene s2"></div>
+  <div class="scene s3"></div>
+  <div class="scene s4"></div>
+
+  <div class="water" id="water-{{ sid }}">
+    <div class="wl wl-a">
+      <svg class="sv" viewBox="0 0 1800 1100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg-{{ sid }}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#eafff4" stop-opacity="0"/>
+            <stop offset=".18" stop-color="#f2fff8" stop-opacity=".95"/>
+            <stop offset=".5" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset=".82" stop-color="#e6fbef" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#eafff4" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="wf-{{ sid }}" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.019" numOctaves="3" seed="21" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="72" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="wf2-{{ sid }}" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.005 0.031" numOctaves="2" seed="47" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <g filter="url(#wf-{{ sid }})">
+          <path d="M262 230 Q372 261 482 238 Q592 247 702 250 Q812 210 923 235 Q1033 201 1143 213 Q1253 232 1363 215 Q1473 261 1583 238 Q1694 248 1804 250 Q1914 211 2024 236 Q2134 201 2244 214" stroke="url(#cg-{{ sid }})" stroke-width="1.7" fill="none" opacity="0.45" stroke-linecap="round"/>
+          <path d="M137 256 Q307 242 477 258 Q646 238 816 245 Q985 259 1155 247 Q1324 277 1494 262 Q1664 267 1833 269 Q2003 243 2172 259 Q2342 237 2512 245" stroke="url(#cg-{{ sid }})" stroke-width="5.1" fill="none" opacity="0.23" stroke-linecap="round"/>
+          <path d="M389 715 Q514 756 639 725 Q763 738 888 742 Q1013 688 1138 721 Q1262 674 1387 692 Q1512 716 1636 694 Q1761 756 1886 724 Q2010 739 2135 742 Q2260 689 2385 722" stroke="url(#cg-{{ sid }})" stroke-width="5.7" fill="none" opacity="0.37" stroke-linecap="round"/>
+          <path d="M140 308 Q297 310 454 302 Q611 321 769 312 Q926 314 1083 316 Q1240 298 1397 309 Q1555 295 1712 300 Q1869 309 2026 301 Q2184 321 2341 311" stroke="url(#cg-{{ sid }})" stroke-width="5.5" fill="none" opacity="0.47" stroke-linecap="round"/>
+          <path d="M570 422 Q687 462 805 437 Q922 436 1039 446 Q1156 391 1274 423 Q1391 388 1508 398 Q1625 432 1742 406 Q1860 462 1977 436 Q2094 438 2211 447 Q2329 391 2446 423 Q2563 387 2680 398 Q2798 430 2915 405" stroke="url(#cg-{{ sid }})" stroke-width="2.3" fill="none" opacity="0.25" stroke-linecap="round"/>
+          <path d="M-20 1118 Q114 1112 249 1129 Q384 1090 518 1109 Q653 1106 787 1101 Q922 1138 1056 1116 Q1191 1142 1325 1134 Q1460 1113 1594 1130 Q1729 1090 1863 1109" stroke="url(#cg-{{ sid }})" stroke-width="3.5" fill="none" opacity="0.37" stroke-linecap="round"/>
+          <path d="M564 653 Q704 686 843 651 Q983 691 1123 679 Q1263 644 1403 671 Q1542 609 1682 638 Q1822 634 1962 626 Q2102 685 2241 650 Q2381 691 2521 678 Q2661 645 2801 671" stroke="url(#cg-{{ sid }})" stroke-width="5.2" fill="none" opacity="0.23" stroke-linecap="round"/>
+          <path d="M229 990 Q390 1026 551 1018 Q712 974 873 1006 Q1034 944 1195 972 Q1356 977 1517 963 Q1678 1028 1839 991 Q2000 1027 2161 1018 Q2322 976 2483 1006" stroke="url(#cg-{{ sid }})" stroke-width="6.1" fill="none" opacity="0.36" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wl wl-b">
+      <svg class="sv" viewBox="0 0 1800 1100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <use href="#cg-{{ sid }}"/>
+        <g filter="url(#wf2-{{ sid }})">
+          <path d="M355 217 Q442 234 529 234 Q616 202 703 222 Q790 190 877 203 Q964 215 1051 202 Q1138 242 1225 221 Q1312 235 1399 234 Q1486 202 1573 223" stroke="url(#cg-{{ sid }})" stroke-width="3.4" fill="none" opacity="0.17" stroke-linecap="round"/>
+          <path d="M160 723 Q278 720 396 713 Q514 738 633 725 Q751 735 869 734 Q987 715 1105 728 Q1223 706 1341 715 Q1459 720 1577 713" stroke="url(#cg-{{ sid }})" stroke-width="1.1" fill="none" opacity="0.17" stroke-linecap="round"/>
+          <path d="M539 -36 Q653 -22 766 -30 Q880 -32 994 -28 Q1108 -47 1221 -36 Q1335 -46 1449 -44 Q1562 -31 1676 -40 Q1790 -22 1904 -30 Q2017 -32 2131 -28" stroke="url(#cg-{{ sid }})" stroke-width="1.5" fill="none" opacity="0.34" stroke-linecap="round"/>
+          <path d="M315 17 Q425 -1 536 5 Q647 22 758 9 Q869 37 980 24 Q1090 25 1201 30 Q1312 2 1423 18 Q1534 -1 1645 5 Q1755 21 1866 8" stroke="url(#cg-{{ sid }})" stroke-width="2.1" fill="none" opacity="0.26" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wl wl-c">
+      <svg class="sv" viewBox="0 0 1800 1100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="sg-{{ sid }}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f4fff9" stop-opacity=".85"/>
+            <stop offset=".38" stop-color="#dcf6e7" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#d4f2e2" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g>
+          <polygon points="95,-80 152,-80 517,1180 439,1180" fill="url(#sg-{{ sid }})" opacity="0.26"/>
+          <polygon points="433,-80 491,-80 885,1180 807,1180" fill="url(#sg-{{ sid }})" opacity="0.41"/>
+          <polygon points="751,-80 919,-80 1180,1180 953,1180" fill="url(#sg-{{ sid }})" opacity="0.31"/>
+          <polygon points="1048,-80 1135,-80 1400,1180 1282,1180" fill="url(#sg-{{ sid }})" opacity="0.28"/>
+          <polygon points="1366,-80 1520,-80 1898,1180 1690,1180" fill="url(#sg-{{ sid }})" opacity="0.28"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wl wl-s">
+      <svg class="sv" viewBox="0 0 1800 1100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="sf-{{ sid }}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+            <stop offset=".55" stop-color="#e8fff2" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#e8fff2" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="sfw-{{ sid }}" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.004 0.05" numOctaves="2" seed="9" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <g filter="url(#sfw-{{ sid }})">
+          <rect x="-100" y="-40" width="2000" height="150" fill="url(#sf-{{ sid }})"/>
+          <rect x="-100" y="60" width="2000" height="60" fill="url(#sf-{{ sid }})" opacity=".5"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="bub">
+      <span style="--x:91.9%;--s:6.7px;--dur:21.5s;--dly:19.0s;--drift:-11px"></span>
+      <span style="--x:43.4%;--s:5.7px;--dur:26.8s;--dly:16.1s;--drift:-11px"></span>
+      <span style="--x:96.6%;--s:6.2px;--dur:13.7s;--dly:10.3s;--drift:38px"></span>
+      <span style="--x:6.0%;--s:3.6px;--dur:24.4s;--dly:10.6s;--drift:3px"></span>
+      <span style="--x:70.3%;--s:3.3px;--dur:20.9s;--dly:9.2s;--drift:-39px"></span>
+      <span style="--x:67.7%;--s:4.0px;--dur:27.0s;--dly:16.5s;--drift:-5px"></span>
+      <span style="--x:2.1%;--s:7.1px;--dur:22.0s;--dly:3.1s;--drift:-37px"></span>
+      <span style="--x:69.4%;--s:8.1px;--dur:21.9s;--dly:10.7s;--drift:-24px"></span>
+      <span style="--x:64.1%;--s:8.2px;--dur:17.3s;--dly:9.0s;--drift:2px"></span>
+      <span style="--x:21.8%;--s:7.1px;--dur:15.7s;--dly:18.4s;--drift:-13px"></span>
+    </div>
+  </div>
+
+  <div class="vig"></div>
+</div>
+
+<section class="hero" data-scene="1" data-section-id="{{ sid }}">
+  <div class="hero-grid">
+
+    {%- if section.settings.badge_1_label != blank or section.settings.badge_2_label != blank or section.settings.badge_3_label != blank -%}
+      <div class="badges glass-2" aria-label="Product promises">
+        {%- if section.settings.badge_1_label != blank -%}
+          <div class="badge">
+            <span class="bi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+            </span>
+            <span>{{ section.settings.badge_1_label | escape | newline_to_br }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.badge_2_label != blank -%}
+          <div class="badge">
+            <span class="bi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6.2c0 4.3 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.5 7.5-8.8V6L12 3Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+            </span>
+            <span>{{ section.settings.badge_2_label | escape | newline_to_br }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.badge_3_label != blank -%}
+          <div class="badge">
+            <span class="bi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M6.4 17.6 17.6 6.4"/></svg>
+            </span>
+            <span>{{ section.settings.badge_3_label | escape | newline_to_br }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="hero-copy">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="d1 rv in">{{ section.settings.heading | newline_to_br }}</h1>
+      {%- endif -%}
+
+      <div class="rule rv rv-d1">
+        <i></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+        <i></i>
+      </div>
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="lede rv rv-d2">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+
+      <div class="hero-cta rv rv-d3">
+        {%- if section.settings.cta_primary_label != blank -%}
+          <a class="btn btn-primary" href="{{ section.settings.cta_primary_url | default: '#shop' }}">
+            {{ section.settings.cta_primary_label | escape }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.cta_secondary_label != blank -%}
+          <a class="btn btn-ghost" href="{{ section.settings.cta_secondary_url | default: '#how' }}">
+            {{ section.settings.cta_secondary_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.badge_1_label != blank or section.settings.badge_2_label != blank or section.settings.badge_3_label != blank -%}
+        <div class="badgestrip rv rv-d4">
+          {%- if section.settings.badge_1_label != blank -%}
+            <div class="glass-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+              {{ section.settings.badge_1_label | escape }}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.badge_2_label != blank -%}
+            <div class="glass-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6.2c0 4.3 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.5 7.5-8.8V6L12 3Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+              {{ section.settings.badge_2_label | escape }}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.badge_3_label != blank -%}
+            <div class="glass-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M6.4 17.6 17.6 6.4"/></svg>
+              {{ section.settings.badge_3_label | escape }}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="hero-prod" id="heroProd-{{ sid }}">
+      <div class="hstage" id="hstage-{{ sid }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'slide' -%}
+            {%- assign slide_idx = forloop.index -%}
+            {%- assign p1 = block.settings.product_1 -%}
+            {%- assign p2 = block.settings.product_2 -%}
+            {%- assign p3 = block.settings.product_3 -%}
+
+            <div class="hslide hs{{ slide_idx }}{% if forloop.first %} on{% endif %}" data-n="{{ slide_idx }}" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+              {%- if p1 != blank -%}
+                <span class="hp a d1"
+                  style="background-image: url('{{ p1.featured_image | image_url: width: 600 }}'); aspect-ratio: {{ p1.featured_image.aspect_ratio | default: 0.35 }};"
+                  role="img"
+                  aria-label="{{ p1.title | escape }}">
+                </span>
+              {%- else -%}
+                <span class="hp p-kbtl a d1" role="img" aria-label="Purelane cleaner bottle"></span>
+              {%- endif -%}
+
+              {%- if p2 != blank -%}
+                <span class="hp b d2"
+                  style="background-image: url('{{ p2.featured_image | image_url: width: 600 }}'); aspect-ratio: {{ p2.featured_image.aspect_ratio | default: 0.35 }};"
+                  role="img"
+                  aria-label="{{ p2.title | escape }}">
+                </span>
+              {%- elsif slide_idx == 2 -%}
+                <span class="hp p-tbtl b d2" role="img" aria-label="Purelane tap cleaner bottle"></span>
+              {%- endif -%}
+
+              {%- if p3 != blank -%}
+                <span class="hp c d3"
+                  style="background-image: url('{{ p3.featured_image | image_url: width: 600 }}'); aspect-ratio: {{ p3.featured_image.aspect_ratio | default: 0.35 }};"
+                  role="img"
+                  aria-label="{{ p3.title | escape }}">
+                </span>
+              {%- elsif slide_idx == 3 -%}
+                <span class="hp p-mbtl c d3" role="img" aria-label="Purelane multi cleaner bottle"></span>
+              {%- endif -%}
+
+              <div class="glass-2 ptag">
+                {%- if block.settings.price_label != blank -%}
+                  <span class="lbl">{{ block.settings.price_label | escape }}</span>
+                {%- endif -%}
+
+                <span class="val">
+                  {%- if p1 != blank -%}
+                    <strong>{{ p1.price | money }}</strong>
+                    {%- if p1.compare_at_price > p1.price -%}
+                      <s>{{ p1.compare_at_price | money }}</s>
+                    {%- endif -%}
+                  {%- else -%}
+                    {%- if slide_idx == 1 -%}
+                      <strong>₹200</strong><s>₹299</s>
+                    {%- elsif slide_idx == 2 -%}
+                      <strong>₹349</strong><s>₹598</s>
+                    {%- else -%}
+                      <strong>₹499</strong><s>₹897</s>
+                    {%- endif -%}
+                  {%- endif -%}
+                </span>
+
+                {%- if block.settings.saving_badge != blank -%}
+                  <span class="cut">{{ block.settings.saving_badge | escape }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="hdots" id="hdots-{{ sid }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'slide' -%}
+            <button type="button" class="{% if forloop.first %}on{% endif %}" aria-label="Show slide {{ forloop.index }}"></button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "purelane-hero-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean\nThat\nLasts"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary CTA label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Primary CTA URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary CTA label",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Secondary CTA URL"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_label",
+      "label": "Badge 1 text",
+      "default": "Plant\npowered"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_label",
+      "label": "Badge 2 text",
+      "default": "Safe for\nkids & pets"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_label",
+      "label": "Badge 3 text",
+      "default": "Zero harsh\nchemicals"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Hero slide",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2 (optional)"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3 (optional)"
+        },
+        {
+          "type": "text",
+          "id": "price_label",
+          "label": "Price label",
+          "default": "Single bottle"
+        },
+        {
+          "type": "text",
+          "id": "saving_badge",
+          "label": "Saving badge text",
+          "default": "33% off"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "price_label": "Single bottle",
+            "saving_badge": "33% off"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "price_label": "Any 2 products",
+            "saving_badge": "Save ₹249"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "price_label": "Any 3 products",
+            "saving_badge": "Save ₹398"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
