@@ -42,6 +42,36 @@
         "badge_3_label": "Zero harsh\nchemicals"
       }
     },
+    "product_grid": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "Loved by 30,000 homes",
+        "subheading": "",
+        "collection": "all",
+        "product_limit": 8
+      }
+    },
+    "combos": {
+      "type": "combos",
+      "settings": {
+        "heading": "Best selling combos",
+        "subheading": ""
+      }
+    },
+    "bundles": {
+      "type": "bundles",
+      "settings": {
+        "heading": "One box. Every room.",
+        "subheading": ""
+      }
+    },
+    "reviews_rail": {
+      "type": "reviews-rail",
+      "settings": {
+        "aggregate_score": "4.8",
+        "review_count": "8,000+"
+      }
+    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
@@ -112,6 +142,10 @@
   },
   "order": [
     "hero",
+    "product_grid",
+    "combos",
+    "bundles",
+    "reviews_rail",
     "image_banner",
     "featured_collection"
   ]

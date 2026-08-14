@@ -1,0 +1,50 @@
+{
+    "data": {
+        "metafieldDefinitions": {
+            "edges": [
+                {
+                    "node": {
+                        "namespace": "custom",
+                        "key": "review_rating",
+                        "name": "Review rating",
+                        "type": {
+                            "name": "rating"
+                        },
+                        "validations": [
+                            {
+                                "name": "scale_min",
+                                "value": "1.0"
+                            },
+                            {
+                                "name": "scale_max",
+                                "value": "5.0"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "node": {
+                        "namespace": "custom",
+                        "key": "review_count",
+                        "name": "Review count",
+                        "type": {
+                            "name": "number_integer"
+                        },
+                        "validations": []
+                    }
+                },
+                {
+                    "node": {
+                        "namespace": "custom",
+                        "key": "pill_label_override",
+                        "name": "Pill label override",
+                        "type": {
+                            "name": "single_line_text_field"
+                        },
+                        "validations": []
+                    }
+                }
+            ]
+        }
+    }
+}

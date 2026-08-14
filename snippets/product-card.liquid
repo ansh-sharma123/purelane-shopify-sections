@@ -1,0 +1,60 @@
+{%- comment -%}
+  Product card snippet
+  Called with: product
+{%- endcomment -%}
+
+{%- assign pill_label = product.metafields.custom.pill_label_override.value -%}
+{%- if pill_label == blank -%}
+  {%- if product.tags contains 'best-seller' -%}
+    {%- assign pill_label = 'Best seller' -%}
+  {%- elsif product.tags contains 'new' -%}
+    {%- assign pill_label = 'New' -%}
+  {%- elsif product.tags contains 'top-rated' -%}
+    {%- assign pill_label = 'Top rated' -%}
+  {%- endif -%}
+{%- endif -%}
+
+<article class="glass card">
+  <div class="shot">
+    {%- if pill_label != blank -%}
+      <span class="pill">{{ pill_label }}</span>
+    {%- endif -%}
+    {%- if product.featured_image -%}
+      <img
+        class="pimg"
+        src="{{ product.featured_image | image_url: width: 400 }}"
+        alt="{{ product.featured_image.alt | escape | default: product.title | escape }}"
+        width="400"
+        loading="lazy"
+        decoding="async">
+    {%- else -%}
+      <span class="no-image" aria-label="No image available">No image</span>
+    {%- endif -%}
+  </div>
+
+  <h4>{{ product.title | escape }}</h4>
+
+  {%- assign rating = product.metafields.custom.review_rating.value.rating -%}
+  {%- assign count = product.metafields.custom.review_count.value -%}
+  {%- if rating != blank and count != blank -%}
+    <div class="rate">★ {{ rating }} · {{ count }} reviews</div>
+  {%- endif -%}
+
+  <div class="pr">
+    <strong>{{ product.price | money }}</strong>
+    {%- if product.compare_at_price > product.price -%}
+      <s>{{ product.compare_at_price | money }}</s>
+      {%- assign saving = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+      <em>{{ saving }}% off</em>
+    {%- endif -%}
+  </div>
+
+  {%- if product.available -%}
+    <form action="/cart/add" method="post">
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button type="submit" class="btn btn-ghost btn-sm">Add to cart</button>
+    </form>
+  {%- else -%}
+    <button class="btn btn-ghost btn-sm" disabled>Sold out</button>
+  {%- endif -%}
+</article>
