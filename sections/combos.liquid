@@ -11,13 +11,19 @@
       {%- endif -%}
     </div>
 
-    <div class="comborail">
-      {%- for block in section.blocks -%}
-        {%- render 'combo-card', block: block -%}
-      {%- endfor -%}
-    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="comborail">
+        {%- for block in section.blocks -%}
+          {%- render 'combo-card', block: block -%}
+        {%- endfor -%}
+      </div>
 
-    <div class="swipecue">Swipe to explore &rarr;</div>
+      {%- if section.blocks.size > 1 -%}
+        <div class="swipecue">Swipe to explore &rarr;</div>
+      {%- endif -%}
+    {%- else -%}
+      <p style="text-align:center;padding:40px 0;color:var(--paper-2);">Add blocks using the theme editor to populate this section.</p>
+    {%- endif -%}
   </div>
 </section>
 

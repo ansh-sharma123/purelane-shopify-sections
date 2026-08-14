@@ -16,17 +16,21 @@
       {%- endif -%}
     </div>
 
-    <div class="revrail" role="marquee" aria-label="Customer reviews" tabindex="0">
-      <div class="revtrack">
-        {%- for block in section.blocks -%}
-          {%- render 'review-card', block: block -%}
-        {%- endfor -%}
-        {%- comment -%} Duplicate for seamless loop {%- endcomment -%}
-        {%- for block in section.blocks -%}
-          {%- render 'review-card', block: block -%}
-        {%- endfor -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="revrail" role="marquee" aria-label="Customer reviews" tabindex="0">
+        <div class="revtrack">
+          {%- for block in section.blocks -%}
+            {%- render 'review-card', block: block -%}
+          {%- endfor -%}
+          {%- comment -%} Duplicate for seamless loop {%- endcomment -%}
+          {%- for block in section.blocks -%}
+            {%- render 'review-card', block: block -%}
+          {%- endfor -%}
+        </div>
       </div>
-    </div>
+    {%- else -%}
+      <p style="text-align:center;padding:40px 0;color:var(--paper-2);">Add blocks using the theme editor to populate this section.</p>
+    {%- endif -%}
   </div>
 </section>
 

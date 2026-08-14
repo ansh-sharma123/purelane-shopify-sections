@@ -11,11 +11,15 @@
       {%- endif -%}
     </div>
 
-    <div class="tiers">
-      {%- for block in section.blocks -%}
-        {%- render 'bundle-tier', block: block -%}
-      {%- endfor -%}
-    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="tiers">
+        {%- for block in section.blocks -%}
+          {%- render 'bundle-tier', block: block -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p style="text-align:center;padding:40px 0;color:var(--paper-2);">Add blocks using the theme editor to populate this section.</p>
+    {%- endif -%}
   </div>
 </section>
 
