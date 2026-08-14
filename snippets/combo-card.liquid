@@ -1,0 +1,60 @@
+{%- comment -%}
+  Combo card snippet
+  Called with: block
+{%- endcomment -%}
+
+{%- assign products = '' | split: '' -%}
+{%- if block.settings.product_1 != blank -%}
+  {%- assign products = products | push: block.settings.product_1 -%}
+{%- endif -%}
+{%- if block.settings.product_2 != blank -%}
+  {%- assign products = products | push: block.settings.product_2 -%}
+{%- endif -%}
+{%- if block.settings.product_3 != blank -%}
+  {%- assign products = products | push: block.settings.product_3 -%}
+{%- endif -%}
+
+{%- assign combo_class = 'combo glass' -%}
+{%- if block.settings.is_hero -%}
+  {%- assign combo_class = combo_class | append: ' hero-combo' -%}
+{%- endif -%}
+
+<article class="{{ combo_class }}" {{ block.shopify_attributes }}>
+  <div class="tray">
+    {%- if block.settings.show_flag -%}
+      <span class="flag">Most popular</span>
+    {%- endif -%}
+
+    <div class="stack">
+      {%- for p in products -%}
+        {%- if p.featured_image -%}
+          <span class="it" style="background-image: url('{{ p.featured_image | image_url: width: 200 }}');" role="img" aria-label="{{ p.title | escape }}"></span>
+        {%- endif -%}
+        {%- if forloop.last == false -%}
+          <span class="plus">+</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="body">
+    {%- if block.settings.save_label != blank -%}
+      <span class="save">{{ block.settings.save_label | escape }}</span>
+    {%- endif -%}
+
+    <h3>{{ block.settings.title | escape }}</h3>
+    <div class="cnt">{{ products.size }} products included</div>
+    <p style="font-size:13px;color:var(--paper-2);line-height:1.5;">{{ block.settings.description | escape }}</p>
+
+    <div class="prow">
+      <strong>{{ block.settings.price | escape }}</strong>
+      {%- if block.settings.compare_price != blank -%}
+        <s>{{ block.settings.compare_price | escape }}</s>
+      {%- endif -%}
+    </div>
+
+    {%- if block.settings.cta_url != blank and block.settings.cta_label != blank -%}
+      <a class="btn btn-primary" href="{{ block.settings.cta_url | escape }}">{{ block.settings.cta_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</article>

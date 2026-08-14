@@ -1,0 +1,61 @@
+{%- comment -%}
+  Bundle tier snippet
+  Called with: block
+{%- endcomment -%}
+
+{%- assign tier_class = 'glass tier' -%}
+{%- if block.settings.is_best -%}
+  {%- assign tier_class = tier_class | append: ' best' -%}
+{%- endif -%}
+
+<article class="{{ tier_class }}">
+  <div class="tag">{{ block.settings.tag | escape }}</div>
+
+  <div class="tierpix">
+    {%- for i in (1..3) -%}
+      {%- assign key = 'product_' | append: i -%}
+      {%- assign p = block.settings[key] -%}
+      {%- if p != blank and p.featured_image -%}
+        <span class="pimg" style="background-image: url('{{ p.featured_image | image_url: width: 100 }}');" role="img" aria-label="{{ p.title | escape }}"></span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="qty">
+    {{ block.settings.quantity }}
+    <span>Products</span>
+  </div>
+
+  <div class="price">
+    <strong>{{ block.settings.price | escape }}</strong>
+    {%- if block.settings.compare_price != blank -%}
+      <s>{{ block.settings.compare_price | escape }}</s>
+    {%- endif -%}
+  </div>
+
+  {%- if block.settings.per_product_note != blank -%}
+    <div class="note">{{ block.settings.per_product_note | escape }}</div>
+  {%- endif -%}
+
+  {%- assign features = block.settings.features | newline_to_br | split: '<br />' -%}
+  {%- if features.size > 0 -%}
+    <ul>
+      {%- for feature in features -%}
+        {%- if feature != blank -%}
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            {{ feature | escape }}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if block.settings.cta_url != blank and block.settings.cta_label != blank -%}
+    {%- if block.settings.is_best -%}
+      <a class="btn btn-primary" href="{{ block.settings.cta_url | escape }}">{{ block.settings.cta_label | escape }}</a>
+    {%- else -%}
+      <a class="btn btn-ghost" href="{{ block.settings.cta_url | escape }}">{{ block.settings.cta_label | escape }}</a>
+    {%- endif -%}
+  {%- endif -%}
+</article>

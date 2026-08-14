@@ -1,0 +1,17 @@
+{%- comment -%}
+  Review card snippet
+  Called with: block
+{%- endcomment -%}
+
+<div class="rcard">
+  <div class="st">{%- for i in (1..block.settings.stars) -%}★{%- endfor -%}</div>
+  <h5>{{ block.settings.title | escape }}</h5>
+  <p>{{ block.settings.body | escape }}</p>
+  <div class="who">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    <span>{{ block.settings.reviewer_name | escape }}</span>
+    {%- if block.settings.product_name != blank -%}
+      <span>· {{ block.settings.product_name | escape }}</span>
+    {%- endif -%}
+  </div>
+</div>

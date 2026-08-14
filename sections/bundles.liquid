@@ -1,0 +1,120 @@
+{{ 'section-bundles.css' | asset_url | stylesheet_tag }}
+
+<section class="sec" id="bundles">
+  <div class="wrap">
+    <div class="panel-head glass" style="text-align:center;padding:34px 22px 10px;margin-bottom:22px;">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="d3 rv in">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="lede rv rv-d1" style="margin:10px auto 0;">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="tiers">
+      {%- for block in section.blocks -%}
+        {%- render 'bundle-tier', block: block -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bundles",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "One box. Every room."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Bundle tier",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag label",
+          "default": "Starter"
+        },
+        {
+          "type": "number",
+          "id": "quantity",
+          "label": "Number of products",
+          "default": 2
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Bundle price",
+          "default": "₹349"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Compare-at price",
+          "default": "₹598"
+        },
+        {
+          "type": "text",
+          "id": "per_product_note",
+          "label": "Per-product note",
+          "default": "Flat ₹174 per product"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Feature list (one per line)"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_best",
+          "label": "Mark as most popular",
+          "default": false
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Thumbnail product 1"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Thumbnail product 2"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Thumbnail product 3"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "CTA URL"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "CTA label",
+          "default": "Build this box"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Bundles"
+    }
+  ]
+}
+{% endschema %}
