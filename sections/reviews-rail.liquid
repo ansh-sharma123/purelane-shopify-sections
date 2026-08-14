@@ -1,0 +1,94 @@
+{{ 'section-reviews-rail.css' | asset_url | stylesheet_tag }}
+
+<section class="sec revband" id="reviews">
+  <div class="wrap">
+    <div class="panel-head" style="text-align:center;padding:34px 0 22px;">
+      {%- if section.settings.aggregate_score != blank or section.settings.review_count != blank -%}
+        <div class="revhead">
+          {%- if section.settings.aggregate_score != blank -%}
+            <span class="agg">{{ section.settings.aggregate_score | escape }}</span>
+          {%- endif -%}
+          <span class="st">★</span>
+          {%- if section.settings.review_count != blank -%}
+            <span style="font-size:14px;color:var(--paper-2);font-weight:600;">{{ section.settings.review_count | escape }} reviews</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="revrail" role="marquee" aria-label="Customer reviews" tabindex="0">
+      <div class="revtrack">
+        {%- for block in section.blocks -%}
+          {%- render 'review-card', block: block -%}
+        {%- endfor -%}
+        {%- comment -%} Duplicate for seamless loop {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- render 'review-card', block: block -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews rail",
+  "settings": [
+    {
+      "type": "text",
+      "id": "aggregate_score",
+      "label": "Aggregate score",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Total review count",
+      "default": "8,000+"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Review headline"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Review body"
+        },
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Reviewer name"
+        },
+        {
+          "type": "text",
+          "id": "product_name",
+          "label": "Product reviewed"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star rating",
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Reviews rail"
+    }
+  ]
+}
+{% endschema %}

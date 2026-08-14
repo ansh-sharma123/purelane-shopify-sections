@@ -69,6 +69,17 @@ const Purelane = (() => {
           this.goToIndex(idx);
           this.resetTimer();
         });
+        dot.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            this.goToIndex(idx - 1);
+            this.resetTimer();
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            this.goToIndex(idx + 1);
+            this.resetTimer();
+          }
+        });
       });
 
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.Shopify?.designMode) {
@@ -144,11 +155,13 @@ const Purelane = (() => {
   }
 
   document.addEventListener('shopify:section:load', () => {
-    init();
+    document.querySelectorAll('.rv:not(.in)').forEach(el => {
+      Purelane.Reveal.observer?.observe(el);
+    });
   });
-  document.addEventListener('shopify:section:reorder', () => Scene.recalculate());
-  document.addEventListener('shopify:block:select', e => HeroCarousel.goTo(e.detail?.blockId));
-  document.addEventListener('shopify:block:deselect', () => HeroCarousel.resume());
+  document.addEventListener('shopify:section:reorder', () => Purelane.Scene.recalculate());
+  document.addEventListener('shopify:block:select', e => Purelane.HeroCarousel.goTo(e.detail?.blockId));
+  document.addEventListener('shopify:block:deselect', () => Purelane.HeroCarousel.resume());
 
   return { init, Scene, Reveal, HeroCarousel, Rotator };
 })();
