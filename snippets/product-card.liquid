@@ -25,6 +25,7 @@
         src="{{ product.featured_image | image_url: width: 400 }}"
         alt="{{ product.featured_image.alt | escape | default: product.title | escape }}"
         width="400"
+        height="{{ 400 | divided_by: product.featured_image.aspect_ratio | round }}"
         loading="lazy"
         decoding="async">
     {%- else -%}
@@ -50,7 +51,7 @@
   </div>
 
   {%- if product.available -%}
-    <form action="/cart/add" method="post">
+    <form action="{{ routes.cart_add_url }}" method="post">
       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
       <button type="submit" class="btn btn-ghost btn-sm">Add to cart</button>
     </form>

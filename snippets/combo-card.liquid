@@ -3,15 +3,15 @@
   Called with: block
 {%- endcomment -%}
 
-{%- assign products = '' | split: '' -%}
+{%- assign product_count = 0 -%}
 {%- if block.settings.product_1 != blank -%}
-  {%- assign products = products | push: block.settings.product_1 -%}
+  {%- assign product_count = product_count | plus: 1 -%}
 {%- endif -%}
 {%- if block.settings.product_2 != blank -%}
-  {%- assign products = products | push: block.settings.product_2 -%}
+  {%- assign product_count = product_count | plus: 1 -%}
 {%- endif -%}
 {%- if block.settings.product_3 != blank -%}
-  {%- assign products = products | push: block.settings.product_3 -%}
+  {%- assign product_count = product_count | plus: 1 -%}
 {%- endif -%}
 
 {%- assign combo_class = 'combo glass' -%}
@@ -26,14 +26,23 @@
     {%- endif -%}
 
     <div class="stack">
-      {%- for p in products -%}
-        {%- if p.featured_image -%}
-          <span class="it" style="background-image: url('{{ p.featured_image | image_url: width: 200 }}');" role="img" aria-label="{{ p.title | escape }}"></span>
-        {%- endif -%}
-        {%- if forloop.last == false -%}
+      {%- if block.settings.product_1 != blank and block.settings.product_1.featured_image -%}
+        <span class="it" style="background-image: url('{{ block.settings.product_1.featured_image | image_url: width: 200 }}');" role="img" aria-label="{{ block.settings.product_1.title | escape }}"></span>
+        {%- if block.settings.product_2 != blank or block.settings.product_3 != blank -%}
           <span class="plus">+</span>
         {%- endif -%}
-      {%- endfor -%}
+      {%- endif -%}
+
+      {%- if block.settings.product_2 != blank and block.settings.product_2.featured_image -%}
+        <span class="it" style="background-image: url('{{ block.settings.product_2.featured_image | image_url: width: 200 }}');" role="img" aria-label="{{ block.settings.product_2.title | escape }}"></span>
+        {%- if block.settings.product_3 != blank -%}
+          <span class="plus">+</span>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if block.settings.product_3 != blank and block.settings.product_3.featured_image -%}
+        <span class="it" style="background-image: url('{{ block.settings.product_3.featured_image | image_url: width: 200 }}');" role="img" aria-label="{{ block.settings.product_3.title | escape }}"></span>
+      {%- endif -%}
     </div>
   </div>
 
@@ -43,7 +52,7 @@
     {%- endif -%}
 
     <h3>{{ block.settings.title | escape }}</h3>
-    <div class="cnt">{{ products.size }} products included</div>
+    <div class="cnt">{{ product_count }} products included</div>
     <p style="font-size:13px;color:var(--paper-2);line-height:1.5;">{{ block.settings.description | escape }}</p>
 
     <div class="prow">
